@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111316">
+  <meta name="description" content="Test random integers against the Collatz conjecture in your browser. Inspect the sequence plot and the results of each run.">
+  <title>Collatz Lab | Conjecture tester</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 0 1 4.9.5c0 1.8-2.5 2.1-2.5 4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-1.95c-3.09.67-3.74-1.31-3.74-1.31-.51-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.14 1.71 1.14.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.47-.28-5.07-1.24-5.07-5.5 0-1.22.44-2.21 1.14-2.99-.12-.28-.5-1.41.11-2.94 0 0 .93-.3 3.05 1.14a10.61 10.61 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.66.11 2.94.71.78 1.14 1.77 1.14 2.99 0 4.27-2.6 5.21-5.08 5.49.4.35.75 1.02.75 2.06V22c0 .29.2.64.77.53A11.1 11.1 0 0 0 12 .9Z"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.2"/><path d="M10 3v3m4-3v3m-4 12v3m4-3v3M3 10h3m-3 4h3m12-4h3m-3 4h3"/><rect x="10" y="10" width="4" height="4" rx=".5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z" fill="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 13h4l3-8 5 14 3-9 2 3h3"/></symbol>
+    <symbol id="i-hash" viewBox="0 0 24 24"><path d="m10 4-3 16m10-16-3 16M4 9h16M3 15h16"/></symbol>
+    <symbol id="i-speed" viewBox="0 0 24 24"><path d="M4.2 18a9 9 0 1 1 15.6 0M12 14l4-5M5 13h1m1-5 1 1m4-4v1m6 7h1"/><circle cx="12" cy="14" r="1.5"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="7" r="2.5"/><path d="M8.5 17h3a2.5 2.5 0 0 0 2.5-2.5v-5A2.5 2.5 0 0 1 16.5 7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-log" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 9 3 3-3 3m6 0h4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5.5 12.5 4.2 4.2 8.8-9.4"/></symbol>
+    <symbol id="i-cycle" viewBox="0 0 24 24"><path d="M19.5 8A8 8 0 0 0 6 6.5L3.5 9M4.5 16A8 8 0 0 0 18 17.5l2.5-2.5M3.5 4.5V9H8m8 6h4.5v4.5"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <header class="masthead">
+    <nav class="shell mast-inner" aria-label="Main">
+      <a class="wordmark" href="./"><img src="./mark.svg" width="34" height="34" alt="">Collatz <span>Lab</span></a>
+      <div class="nav-links">
+        <button type="button" class="nav-item" id="about-open"><svg class="icon"><use href="#i-help"/></svg>How it works</button>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a class="nav-item github" href="https://github.com/kingdomoVuigeil/collatz-lab" target="_blank" rel="noopener" aria-label="View source on GitHub"><svg class="icon"><use href="#i-github"/></svg><span>GitHub</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-text">
+        <div class="local-label"><svg class="icon"><use href="#i-chip"/></svg> Runs locally</div>
+        <h1 id="page-title">Collatz tester</h1>
+        <p class="lede">Test random positive integers and follow each sequence to see whether it reaches 1.</p>
+        <div class="controls">
+          <button class="primary" id="toggle" type="button"><svg class="icon"><use id="toggle-icon" href="#i-play"/></svg><span id="toggle-label">Start testing</span></button>
+          <label class="size-control">
+            <span class="sr-only">Starting number size</span>
+            <select id="bits">
+              <option value="32">32-bit numbers</option>
+              <option value="64">64-bit numbers</option>
+              <option value="96" selected>96-bit numbers</option>
+              <option value="128">128-bit numbers</option>
+              <option value="256">256-bit numbers</option>
+            </select>
+            <svg class="icon select-chevron"><use href="#i-down"/></svg>
+          </label>
+        </div>
+        <noscript><p>Enable JavaScript to run the tester in your browser.</p></noscript>
+      </div>
+
+      <figure class="trajectory" id="trajectory">
+        <figcaption><span class="plot-heading"><svg class="icon"><use href="#i-wave"/></svg>Sequence trace</span><span id="plot-mode">Example</span></figcaption>
+        <div class="plot-area" id="plot-area"><svg id="plot" role="img" aria-label="Example Collatz sequence for 27"></svg></div>
+        <div class="plot-foot"><span id="plot-start">n = 27</span><span id="plot-length">111 steps</span></div>
+      </figure>
+    </section>
+
+    <section class="stats" aria-label="Session statistics">
+      <div class="stat"><div class="stat-label"><svg class="icon"><use href="#i-hash"/></svg>Numbers tested</div><div class="stat-value" id="stat-tested">0</div></div>
+      <div class="stat"><div class="stat-label"><svg class="icon"><use href="#i-speed"/></svg>Test rate</div><div class="stat-value"><span id="stat-rate">0</span><span class="unit">/s</span></div></div>
+      <div class="stat"><div class="stat-label"><svg class="icon"><use href="#i-route"/></svg>Longest sequence</div><div class="stat-value"><span id="stat-longest">0</span><span class="unit"> steps</span></div></div>
+      <div class="stat"><div class="stat-label"><svg class="icon"><use href="#i-clock"/></svg>Run time</div><div class="stat-value clock-value" id="stat-time">00:00:00</div></div>
+    </section>
+
+    <section class="finding" id="finding" role="alert" hidden>
+      <h2>Counterexample found</h2><p class="found-number" id="found-number"></p><p id="found-details"></p>
+    </section>
+    <p class="error" id="error" role="alert" hidden></p>
+    <section class="log-panel" aria-labelledby="log-heading">
+      <div class="log-top">
+        <div class="log-title"><div class="log-icon"><svg class="icon"><use href="#i-log"/></svg></div><h2 id="log-heading">Test log</h2></div>
+        <div class="status" id="status" data-state="ready" role="status"><span class="state-dot"></span><span id="status-label">Ready</span></div>
+      </div>
+      <table aria-label="Test results, newest first">
+        <colgroup><col class="col-id"><col class="col-number"><col class="col-steps"><col class="col-result"></colgroup>
+        <thead><tr><th scope="col">Test</th><th scope="col">Starting number</th><th scope="col" class="steps-cell">Steps</th><th scope="col">Result</th></tr></thead>
+        <tbody id="records"></tbody>
+      </table>
+      <div id="empty" class="empty">
+        <div class="empty-graphic" aria-hidden="true"><i></i><svg class="icon"><use href="#i-log"/></svg><i></i></div>
+        <h3>Waiting for the first test</h3>
+        <p>Start testing to see your results here.</p>
+      </div>
+      <div class="pager" id="pager" hidden>
+        <span id="page-summary"></span>
+        <div class="pager-controls">
+          <button id="latest" type="button" hidden>Latest</button>
+          <button id="newer" type="button" title="Newer results" aria-label="Newer results"><svg class="icon"><use href="#i-left"/></svg></button>
+          <button id="older" type="button" title="Older results" aria-label="Older results"><svg class="icon"><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+      <div class="legend"><span><i class="red-key"></i>Tested number</span><span><i class="gold-key"></i>Counterexample</span></div>
+    </section>
+    <footer class="rule"><span>Collatz rule</span><span>Even <b>n ÷ 2</b></span><span>Odd <b>3n + 1</b></span></footer>
+  </main>
+
+  <dialog id="about" aria-labelledby="about-title">
+    <div class="dialog-header"><h2 id="about-title">How it works</h2><button id="about-close" class="icon-btn" aria-label="Close help" type="button"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <p>The Collatz conjecture says that every positive integer eventually reaches 1 when you repeatedly apply the rule for the current number.</p>
+    <div class="rule-pair"><div><span>Even number</span><strong>n ÷ 2</strong></div><div><span>Odd number</span><strong>3n + 1</strong></div></div>
+    <p>The tester picks numbers uniformly at random within the selected bit length. It uses exact integer arithmetic on your device. The trace plots sequence values on a logarithmic scale.</p>
+    <h3>Reading the log</h3>
+    <p>Tested numbers appear in red. If a sequence repeats a value before it reaches 1, it has entered a cycle. Its starting number turns gold and testing stops.</p>
+    <p>A test that reaches 100,000 steps without either outcome is marked unresolved. A finite run cannot establish that a sequence grows forever.</p>
+    <p class="dialog-note">Stop and start to continue the same session. Reloading the page starts a new log.</p>
+  </dialog>
+</body>
+</html>
